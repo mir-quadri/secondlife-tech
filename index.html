@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLife Tech — give an old device a second life</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<a class="skip-link" href="#section-intake">Skip to device questions</a>
+<header>
+  <h1>SecondLife Tech</h1>
+  <p>Answer a few questions about an old phone, laptop, tablet, or router, and get a plain-language plan: what still works, what to back up and wipe before reuse, what it can become, or how to recycle it as a last resort.</p>
+  <p class="honesty">Guidance only — follow your manufacturer's steps for your exact model.</p>
+  <nav aria-label="Steps" class="no-print">
+    <ul>
+      <li><a href="#section-intake">1. Tell us about the device</a></li>
+      <li><a href="#section-diagnosis" aria-disabled="true">2. Diagnosis</a></li>
+      <li><a href="#section-plan" aria-disabled="true">3. Plan</a></li>
+      <li><a href="#section-checklist" aria-disabled="true">4. Wipe checklist</a></li>
+      <li><a href="#section-export" aria-disabled="true">5. Printable plan</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="section-intake" aria-labelledby="intake-heading" tabindex="-1">
+  <h2 id="intake-heading">1. Tell us about the device</h2>
+  <p>This app does not run hardware diagnostics, and it never asks for a serial number, account password, or photo. Your answers stay in this browser only, and you can clear them at any time.</p>
+  <form id="intake-form">
+    <label for="deviceType">Device type</label>
+    <select id="deviceType" name="deviceType" required>
+      <option value="">Choose…</option>
+      <option value="phone">Phone</option>
+      <option value="laptop">Laptop</option>
+      <option value="tablet">Tablet</option>
+      <option value="router">Router</option>
+    </select>
+
+    <label for="makeModel">Make and model (free text, optional — describe it in your own words)</label>
+    <input type="text" id="makeModel" name="makeModel" list="model-hints" autocomplete="off" maxlength="80" aria-describedby="makeModel-warning">
+    <datalist id="model-hints">
+      <option value="Apple phone (iOS)"></option>
+      <option value="Android phone"></option>
+      <option value="Windows laptop"></option>
+      <option value="Apple laptop (macOS)"></option>
+      <option value="Chromebook"></option>
+      <option value="Apple tablet (iOS)"></option>
+      <option value="Android tablet"></option>
+      <option value="Home router"></option>
+    </datalist>
+    <p id="makeModel-warning">Only a general description. Never enter a serial number, account password, or any credential here.</p>
+
+    <label for="osFamily">Operating system family</label>
+    <select id="osFamily" name="osFamily" required>
+      <option value="">Choose…</option>
+      <option value="ios">iOS (Apple phone or tablet)</option>
+      <option value="android">Android</option>
+      <option value="windows">Windows</option>
+      <option value="macos">macOS</option>
+      <option value="chromeos">ChromeOS</option>
+      <option value="router-firmware">Router firmware</option>
+      <option value="unknown">Not sure</option>
+    </select>
+
+    <label for="osSupport">Does it still receive software or firmware support?</label>
+    <select id="osSupport" name="osSupport" required>
+      <option value="">Choose…</option>
+      <option value="supported">Yes, still supported</option>
+      <option value="unsupported">No, support has ended</option>
+      <option value="unknown">Not sure</option>
+    </select>
+
+    <fieldset>
+      <legend>Condition — answer from what you know, or pick "Not sure"</legend>
+      <label for="powersOn">Does it power on?</label>
+      <select id="powersOn" name="powersOn" required>
+      <option value="">Choose…</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+        <option value="unknown">Not sure</option>
+      </select>
+
+      <label for="battery">Battery</label>
+      <select id="battery" name="battery" required>
+      <option value="">Choose…</option>
+        <option value="works">Works</option>
+        <option value="not-working">Does not work</option>
+        <option value="unknown">Not sure</option>
+      </select>
+
+      <label for="screen">Screen</label>
+      <select id="screen" name="screen" required>
+      <option value="">Choose…</option>
+        <option value="works">Works</option>
+        <option value="not-working">Does not work</option>
+        <option value="unknown">Not sure</option>
+      </select>
+
+      <label for="storage">Storage (room for files and apps)</label>
+      <select id="storage" name="storage" required>
+      <option value="">Choose…</option>
+        <option value="works">Works</option>
+        <option value="not-working">Does not work</option>
+        <option value="unknown">Not sure</option>
+      </select>
+
+      <label for="connectivity">Connectivity (Wi-Fi or network)</label>
+      <select id="connectivity" name="connectivity" required>
+      <option value="">Choose…</option>
+        <option value="works">Works</option>
+        <option value="not-working">Does not work</option>
+        <option value="unknown">Not sure</option>
+      </select>
+    </fieldset>
+
+    <label for="goal">What matters most to you?</label>
+    <select id="goal" name="goal" required>
+      <option value="">Choose…</option>
+      <option value="keep in family">Keep it in the family</option>
+      <option value="donate">Donate it</option>
+      <option value="save money">Save money</option>
+      <option value="reduce waste">Reduce waste</option>
+    </select>
+
+    <label for="recipient">Who will use it next?</label>
+    <select id="recipient" name="recipient" required>
+      <option value="">Choose…</option>
+      <option value="myself">Myself</option>
+      <option value="family adult">A family adult</option>
+      <option value="child">A child</option>
+      <option value="another person or organisation">Another person or an organisation</option>
+    </select>
+
+    <p><button type="submit">Show my diagnosis and plan</button></p>
+  </form>
+</section>
+
+<section id="section-diagnosis" aria-labelledby="diagnosis-heading" tabindex="-1" hidden>
+  <div id="diagnosis-content"></div>
+</section>
+
+<section id="section-plan" aria-labelledby="plan-heading" tabindex="-1" hidden>
+  <div id="plan-content"></div>
+</section>
+
+<section id="section-checklist" aria-labelledby="checklist-heading" tabindex="-1" hidden>
+  <div id="checklist-content"></div>
+</section>
+
+<section id="section-export" aria-labelledby="export-heading" tabindex="-1" hidden>
+  <div id="export-content"></div>
+  <p class="no-print">
+    <button type="button" id="print-button">Print or save this plan</button>
+    <button type="button" id="clear-button" class="secondary">Clear my saved answers</button>
+  </p>
+</section>
+</main>
+
+<footer>
+  <p class="honesty">Guidance only — follow your manufacturer's steps for your exact model.</p>
+  <p id="kb-version"></p>
+  <p>This app never wipes a device, never signs into accounts, and never runs hardware diagnostics. Wipe steps are a generic sequence in the order manufacturers commonly describe; follow your manufacturer's steps for your exact model. Only you can run a reset on the device itself. No account is needed, nothing is sent anywhere, and saved answers stay in this browser only.</p>
+</footer>
+
+<script src="src/app.js"></script>
+</body>
+</html>

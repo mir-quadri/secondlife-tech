@@ -1,0 +1,89 @@
+/* SecondLife Tech — large text, high contrast, visible focus.
+   Focus outline is black (#000000) with a 3px offset plus a white
+   box-shadow ring on buttons, so the black outline sits against white
+   on both sides (page background outside, white ring inside the offset
+   gap) and never directly against the blue button background.
+   Computed WCAG ratios: black on white 21.00:1; white on blue
+   #0b4f9c 8.04:1; black directly on blue would be only 2.61:1, which
+   is why the offset + white ring matters. Old orange #e67e00 was
+   2.86:1 on white and 2.81:1 on blue. */
+html { font-size: 19px; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #111111;
+  background: #ffffff;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1rem;
+}
+a, button, input, select { font-size: 1rem; }
+a { color: #0b4f9c; text-decoration: underline; }
+button {
+  background: #0b4f9c;
+  color: #ffffff;
+  border: 3px solid #0b4f9c;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+}
+button.secondary { background: #ffffff; color: #0b4f9c; }
+:focus-visible, a:focus, button:focus, input:focus, select:focus {
+  outline: 4px solid #000000;
+  outline-offset: 3px;
+}
+button:focus {
+  box-shadow: 0 0 0 3px #ffffff;
+}
+a[aria-disabled="true"] { opacity: 0.55; text-decoration: none; cursor: default; }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #ffffff;
+  color: #0b4f9c;
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  position: static;
+  left: auto;
+}
+label { display: block; margin: 0.8rem 0 0.2rem; font-weight: 700; }
+input[type="text"], select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #111111;
+}
+fieldset { border: 2px solid #111111; margin: 1rem 0; padding: 1rem; }
+legend { font-weight: 700; }
+.honesty {
+  background: #fff4d6;
+  border: 3px solid #111111;
+  padding: 0.8rem;
+  font-weight: 700;
+}
+.warning {
+  background: #fde8e8;
+  border: 3px solid #8b0000;
+  padding: 0.8rem;
+  font-weight: 700;
+}
+.basis { font-weight: 700; }
+.safeguards { border: 3px solid #0b4f9c; padding: 1rem; margin: 1rem 0; }
+nav ul { list-style: none; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+section { margin: 2rem 0; }
+footer { border-top: 3px solid #111111; margin-top: 2rem; padding-top: 1rem; }
+
+@media print {
+  /* Print ONLY the complete export, at 14pt or larger. Intake,
+     diagnosis, plan, and checklist sections, header, footer, nav, and
+     all buttons are hidden. A hidden export section (no diagnosis
+     yet) stays hidden: nothing is forced visible for printing. */
+  .no-print, nav, button, header, footer, .skip-link { display: none !important; }
+  body { font-size: 14pt; max-width: none; }
+  section { margin: 0; }
+  #section-intake, #section-diagnosis, #section-plan, #section-checklist { display: none !important; }
+  #section-export:not([hidden]) { display: block !important; }
+}
